@@ -1,0 +1,5 @@
+FROM nvcr.io/nvidia/pytorch:24.01-py3
+WORKDIR /workspace/tool
+RUN pip install --no-cache-dir plyfile tqdm numpy
+COPY . /workspace/tool
+ENTRYPOINT ["python", "your_tool.py"]
