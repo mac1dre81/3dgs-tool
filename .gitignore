@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+*.tmp-*
+.DS_Store
+
+# Local credentials - never commit
+kaggle api.txt
