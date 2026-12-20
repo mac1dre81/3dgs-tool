@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splatsqueeze"
+version = "1.0.0"
+description = "One-command 3DGS PLY compressor to PlayCanvas compressed PLY, with a CUDA fast path and CPU fallback."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4",
+]
+
+[project.scripts]
+splatsqueeze = "splatsqueeze.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

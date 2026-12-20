@@ -1,0 +1,157 @@
+{
+  "tool": "splatsqueeze",
+  "version": "1.0.0",
+  "status": "ok",
+  "preset": "web",
+  "input": {
+    "path": "samples/showroom.ply",
+    "bytes": 3047057,
+    "splats": 12280,
+    "sh_degree": 3,
+    "sh_degree_requested": 0,
+    "bytes_per_splat": 248.132
+  },
+  "settings": {
+    "opacity_threshold": 0.01,
+    "sh_degree": 0
+  },
+  "output": {
+    "path": "samples/expected/showroom.compressed.ply",
+    "bytes": 187185,
+    "splats": 11454,
+    "chunks": 45,
+    "sh_degree": 0,
+    "bytes_per_splat": 16.342,
+    "format": "PlayCanvas compressed PLY (chunked, 256 splats/chunk)"
+  },
+  "compression": {
+    "ratio": 16.278,
+    "reduction_percent": 93.86
+  },
+  "pruning": {
+    "opacity_threshold": 0.01,
+    "nonfinite_removed": 0,
+    "opacity_removed": 826,
+    "removed_total": 826,
+    "removed_percent": 6.73,
+    "kept": 11454
+  },
+  "sh_culling": {
+    "from_degree": 3,
+    "to_degree": 0
+  },
+  "device": {
+    "requested": "cpu",
+    "used": "cpu",
+    "backend": "numpy",
+    "gpu_name": null,
+    "cuda_version": null,
+    "peak_vram_mb": null,
+    "fallback_reason": null
+  },
+  "timing_seconds": {
+    "read": 0.0015,
+    "filter": 0.003,
+    "sort_pack": 0.0106,
+    "sh_pack": 0.0,
+    "write": 0.0003,
+    "verify": 0.0176,
+    "total": 0.0331
+  },
+  "validation": {
+    "ok": true,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks": [
+      {
+        "name": "layout.element_counts",
+        "ok": true,
+        "detail": "11454 splats, 45 chunks of up to 256"
+      },
+      {
+        "name": "attributes.finite",
+        "ok": true,
+        "detail": "all decoded values are finite"
+      },
+      {
+        "name": "chunk.bounds",
+        "ok": true,
+        "detail": "chunk bounds are finite and within format limits"
+      },
+      {
+        "name": "attributes.opacity_range",
+        "ok": true,
+        "detail": "opacity is in [0, 1]"
+      },
+      {
+        "name": "attributes.color_range",
+        "ok": true,
+        "detail": "base color is in [0, 1]"
+      },
+      {
+        "name": "attributes.scale_range",
+        "ok": true,
+        "detail": "log scale is in [-20.0, 20.0]"
+      },
+      {
+        "name": "attributes.rotation_normalized",
+        "ok": true,
+        "detail": "max |quaternion norm - 1| = 1.19e-07"
+      },
+      {
+        "name": "error.position_rmse",
+        "ok": true,
+        "detail": "5.530e-04 <= 7.881e-02 (1% of scene diagonal 7.881)"
+      },
+      {
+        "name": "error.log_scale_rmse",
+        "ok": true,
+        "detail": "9.050e-04 <= 0.03"
+      },
+      {
+        "name": "error.base_color_rmse",
+        "ok": true,
+        "detail": "1.220e-03 <= 0.01"
+      },
+      {
+        "name": "error.opacity_rmse",
+        "ok": true,
+        "detail": "1.131e-03 <= 0.005"
+      },
+      {
+        "name": "error.rotation_mean_deg",
+        "ok": true,
+        "detail": "0.0693 <= 2.0 degrees"
+      }
+    ],
+    "attribute_error": {
+      "position": {
+        "rmse": 0.000553,
+        "max_abs": 0.001652
+      },
+      "log_scale": {
+        "rmse": 0.000905,
+        "max_abs": 0.001723
+      },
+      "base_color": {
+        "rmse": 0.00122,
+        "max_abs": 0.001721
+      },
+      "opacity": {
+        "rmse": 0.001131,
+        "max_abs": 0.00196
+      },
+      "rotation_deg": {
+        "mean": 0.06925,
+        "p99": 0.13122,
+        "max": 0.19782
+      },
+      "sh_rest": null
+    }
+  },
+  "notes": [
+    "Output uses the PlayCanvas compressed PLY layout and opens in SuperSplat and the PlayCanvas engine.",
+    "Validation checks output structure and attribute error. It does not render reference images.",
+    "Scale and base-color inputs are clamped to [-20, 20] and [0, 1] respectively."
+  ]
+}

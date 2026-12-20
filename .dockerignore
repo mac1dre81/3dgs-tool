@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+dist
+build
+.pytest_cache
+docs
+tests
+tools
+scripts
+*.tmp-*
+.DS_Store
+kaggle api.txt
